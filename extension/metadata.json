@@ -1,0 +1,8 @@
+{
+  "uuid": "island@shahriyor.local",
+  "name": "Island for Linux",
+  "description": "A centered tray, clock, notifications, controls, countdown and animated movement breaks.",
+  "shell-version": ["50"],
+  "version": 1,
+  "settings-schema": "org.gnome.shell.extensions.shahriyor-island"
+}

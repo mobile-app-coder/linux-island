@@ -1,0 +1,129 @@
+/* Live compatibility with GNOME's cached, 12px-offset first build. */
+#panelBox { margin-top: 1px; }
+#notification-container { margin-top: 46px; }
+.li-root {
+  background-color: transparent; color: #fafafa;
+  font-family: "Ubuntu Sans", sans-serif; font-size: 17px; font-weight: 500;
+}
+.li-bar {
+  margin: 0 17px; height: 30px; padding: 0 12px 4px;
+  background-color: #0b0b0d; border-radius: 0 0 15px 15px;
+  box-shadow: 0 -12px 0 0 #0b0b0d; transition-duration: 230ms;
+}
+.li-root.li-open {
+  background-color: #15151b; border-radius: 0 0 15px 15px;
+  box-shadow: 0 -12px 0 0 #15151b;
+}
+.li-open .li-bar { margin: 0; background-color: transparent; box-shadow: none; }
+.li-tray .panel-button { -natural-hpadding: 4px; -minimum-hpadding: 2px; color: white; border-radius: 10px; height: 30px; }
+.li-open .li-tray .panel-button { -natural-hpadding: 7px; -minimum-hpadding: 3px; }
+.li-bar .li-icon {min-width: 30px; height: 30px;}
+.li-bar .li-chip {padding:0 4px; spacing:5px;}
+.li-bar .li-clock-button {padding:0 4px; height:30px;}
+.li-bar .li-clock {spacing:8px;}
+.li-open .li-bar .li-icon {min-width:34px;}
+.li-open .li-bar .li-chip {padding:0 6px; spacing:5px;}
+.li-tray .panel-button:hover { background-color: rgba(255,255,255,0.10); }
+.li-tray .system-status-icon, .li-privacy .system-status-icon { icon-size: 20px; padding: 0; }
+.li-privacy { spacing: 3px; color: #ffad54; }
+.li-button { border-radius: 10px; color: #fafafa; }
+.li-button:hover, .li-button:focus { background-color: rgba(255,255,255,0.12); }
+.li-button:active { background-color: rgba(255,255,255,0.2); }
+.li-icon { height: 28px; min-width: 29px; }
+.li-clock-button { height: 28px; padding: 0 9px; }
+.li-clock { spacing: 8px; }
+.li-date { color: #d4d4dc; }
+/* Leave room for all five characters, including the last digit at fractional scale. */
+.li-time { font-weight: 700; font-size: 18px; font-feature-settings: "tnum"; min-width: 52px; padding: 0 2px; }
+.li-bar .li-orange, .li-bar .li-green { min-width: 46px; padding-right: 2px; }
+.li-chip { spacing: 4px; padding: 0 5px; }
+.li-orange, .li-green { font-size: 16px; font-weight: 700; font-feature-settings: "tnum"; }
+.li-orange { color: #ffad54; }
+.li-green { color: #73ebbd; }
+.li-body { margin: 0 18px 18px; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 13px; spacing: 12px; }
+.li-heading { font-size: 21px; font-weight: 700; }
+.li-head { spacing: 7px; }
+.li-small,.li-circle { background-color: rgba(255,255,255,0.075); border-radius: 18px; height: 29px; }
+.li-small { padding: 0 11px; font-size: 12px; }
+.li-circle { width: 29px; }
+.li-circle:checked { color: #b6a2ff; background-color: rgba(182,162,255,.16); }
+.li-pair { spacing: 10px; }
+.li-list { spacing: 8px; }
+.li-block,.li-mode,.li-tool,.li-meters,.li-presets,.li-note { background-color: rgba(255,255,255,.065); border-radius: 18px; }
+.li-block { padding: 6px 8px; }
+.li-line { spacing: 10px; }
+.li-disc { width: 32px; height: 32px; border-radius: 18px; background-color: rgba(255,255,255,.09); color: #dedee5; }
+.li-active .li-disc { color: #251d3b; background-color: #b6a2ff; }
+.li-timer .li-disc { background-color: rgba(255,173,84,.15); }
+.li-move .li-disc { background-color: rgba(115,235,189,.15); }
+.li-link { padding: 5px; }
+.li-tool, .li-mode { padding: 10px 13px; }
+.li-mode { height: 45px; }
+.li-meters { padding: 11px 14px; spacing: 10px; }
+.li-level { height: 20px; color: white; -barlevel-height: 16px; -barlevel-background-color: #515158;
+  -barlevel-active-background-color: #f7f6fc; -slider-handle-radius: 8px; }
+.li-sub,.li-muted { font-weight: 400; font-size: 12px; color: #b9b8c5; }
+.li-muted { font-size: 13px; }
+.li-bold { font-weight: 600; font-size: 14px; }
+.li-note { padding: 9px 10px; spacing: 4px; }
+.li-note-open { padding: 4px; }
+.li-note-body { font-size: 13px; color: #dcdae4; font-weight: 400; }
+.li-dismiss { width: 22px; color: #bfbec6; }
+.li-empty { padding: 28px 0; }
+.li-face { spacing: 20px; padding: 6px; }
+.li-digits { font-size: 52px; font-weight: 500; font-feature-settings: "tnum"; }
+.li-title { font-size: 23px; font-weight: 700; }
+.li-presets { padding: 4px; spacing: 3px; border-radius: 15px; }
+.li-preset { height: 33px; font-size: 13px; }
+.li-selected { background-color: rgba(255,255,255,.15); }
+.li-action { background-color: rgba(255,255,255,.095); height: 43px; border-radius: 24px; font-weight: 600; }
+.li-amber { background-color: #ffad54; color: #141418; }
+.li-amber:hover,.li-amber:focus { background-color: #ffc27e; }
+.li-mint { background-color: #73ebbd; color: #141418; }
+.li-mint:hover,.li-mint:focus { background-color: #9af1cf; }
+.li-stage { border-radius: 22px; background-color: #1d433b; background-gradient-direction: horizontal;
+  background-gradient-start: #235349; background-gradient-end: #192c2b; spacing: 9px; }
+.li-info { spacing: 8px; }
+.li-info .li-title { font-size: 26px; }
+.li-step { color: #73ebbd; font-size: 12px; font-weight: 700; }
+.li-cue { color: #c8ded8; font-weight: 400; }
+.li-left { color: #73ebbd; font-size: 23px; font-weight: 600; }
+.li-track { height: 4px; border-radius: 6px; background-color: #3a3a3d; }
+.li-fill { height: 4px; border-radius: 6px; background-color: #73ebbd; }
+.li-bar StDrawingArea { min-width: 22px; min-height: 22px; }
+.li-date {font-size: 15px; color: #ceced5;}
+.li-bar .li-clock-button { padding: 0 16px 0 4px; }
+.li-open .li-bar .li-clock-button { padding: 0 4px; }
+.li-root.li-edge .li-clock-button { padding: 0 4px; }
+.li-root.li-edge .li-bar { spacing: 16px; }
+.li-bar .li-time {color:#fafafa;} 
+.li-open .li-date {font-size: 17px; color:#d4d4dc;}
+.li-body {font-size:14px;}
+
+/* The native row owns a fixed work area. Only the island grows. */
+.li-shelf { background-color: transparent; }
+.li-root.li-edge { background-color: #0b0b0d; border-radius: 0 0 20px 20px; }
+.li-edge.li-open { background-color: #15151b; box-shadow: 0 8px 18px rgba(0,0,0,0.26); }
+.li-edge .li-bar {
+  margin: 0; padding: 0 16px 4px; height: 42px; border-radius: 0;
+  background-color: transparent; box-shadow: none;
+}
+.li-edge .li-clock-button { height: 36px; }
+.li-edge .li-icon { height: 36px; }
+.li-edge .li-date { font-size: 17px; color: #d4d4dc; }
+
+.li-root.li-edge .li-tray .panel-button { -natural-hpadding: 5px; }
+.li-root.li-edge.li-open .li-tray .panel-button { -natural-hpadding: 8px; }
+
+/* Keep header measurements stable throughout a hover transition. */
+.li-edge.li-open .li-bar .li-icon { min-width: 30px; }
+.li-edge.li-open .li-bar .li-chip { padding: 0 4px; }
+.li-root.li-edge.li-open .li-tray .panel-button { -natural-hpadding: 5px; }
+.li-edge .li-bar { transition-duration: 0ms; }
+.li-media { color: #bdaaff; }
+.li-now { padding: 12px; spacing: 8px; background-color: #292831; border-radius: 16px; }
+.li-now .li-line { spacing: 12px; }
+.li-now .li-circle { width: 34px; height: 34px; }
+.li-button:insensitive { color: #85848e; }
+.li-arrow { width: 26px; }
+.li-power { padding: 12px 14px; background-color: rgba(255,255,255,.06); border-radius: 14px; }

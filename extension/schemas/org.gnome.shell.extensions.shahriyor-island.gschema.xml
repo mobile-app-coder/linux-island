@@ -1,0 +1,6 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.shahriyor-island" path="/org/gnome/shell/extensions/shahriyor-island/">
+    <key name="state" type="s"><default>'{}'</default></key>
+    <key name="dimming" type="d"><range min="0.0" max="0.65"/><default>0.0</default></key>
+  </schema>
+</schemalist>
