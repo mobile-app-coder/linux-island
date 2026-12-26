@@ -16,6 +16,14 @@ I sit in front of a screen for hours, and every reminder app I tried had the sam
 
 I wanted a reminder that is **always on screen**, even over fullscreen apps, that **never steals focus**, and that is **pleasant to look at**. The island shows a quiet green countdown next to the clock. When the time comes it gently opens with an animated figure, and you choose: start a one-minute guided exercise, snooze for 5 minutes or skip. Nothing pops over your editor, and nothing beeps.
 
+## Task plan
+
+Click the purple list to add a task, estimate its duration, assign an agent and choose prerequisites. **Today** lets you plan the day and track remaining time. **Priority** shows a compact overview with expandable groups. **Sequence** shows dependencies and suggests an order for independent work. [Task plan and agent setup](docs/tasks.md)
+
+| Priority | Sequence |
+|---|---|
+| ![](tests/screenshots/priority.png) | ![](tests/screenshots/sequence.png) |
+
 ## Features
 
 - **Stand-up reminder**: every 30, 45, 60 or 90 minutes (45 by default). Snooze 5 min, skip, or start a 1-minute guided break with arm raises and side bends. A live countdown always shows in the island.

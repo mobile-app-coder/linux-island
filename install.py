@@ -26,7 +26,7 @@ if not restore:
         raise SystemExit('An unmanaged extension exists at this location.')
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         staged = Path(tmp)/uuid
-        shutil.copytree(src,staged)
+        shutil.copytree(src,staged,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         subprocess.run(['glib-compile-schemas','--strict',str(staged/'schemas')], check=True)
         (staged/'.island-managed').touch()
         previous = Path(tmp)/'previous'
@@ -39,6 +39,14 @@ if not restore:
                 previous.rename(dest)
             raise
     print('Installed',dest)
+    command = Path.home()/'.local/bin/island-tasks'
+    command.parent.mkdir(parents=True,exist_ok=True)
+    if not command.is_symlink() and not command.exists():
+        command.symlink_to(dest/'island-tasks')
+    if command.resolve() != dest/'island-tasks':
+        print('Left an unrelated command untouched at',command)
+    else:
+        print('Task command',command)
 
 enabled = [s for s in settings.get_strv('enabled-extensions') if s != uuid]
 if not restore:

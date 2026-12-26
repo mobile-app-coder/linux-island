@@ -10,6 +10,8 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {Clock, durations, intervals, fmt, seconds} from './clock.js';
 import {athlete, symbol, ring} from './artwork.js';
 
+// GJS caches each imported module separately across live extension reloads.
+const {TaskPlan}=await import('./tasks.js'+(import.meta.url.match(/[?].*$/)?.[0]??''));
 const SHELF_HEIGHT = 46;
 const CENTER = Clutter.ActorAlign.CENTER;
 const STOP = Clutter.EVENT_STOP, PASS = Clutter.EVENT_PROPAGATE;
@@ -81,7 +83,7 @@ export default class Island extends Extension {
                     return STOP;
                 }
                 const target = global.stage.get_event_actor(e);
-                if (this.body.contains(target) || this.status.contains(target) || this.clockButton.contains(target))
+                if (this.plan.button.contains(target) || this.body.contains(target) || this.status.contains(target) || this.clockButton.contains(target))
                     return PASS;
                 if (e.get_button() === 1) this._toggle('controls');
                 return STOP;
@@ -179,7 +181,10 @@ export default class Island extends Extension {
         add(this.status,this.privacy,this.mediaButton,timer,movement,
             button('Notifications',this.bell,()=>this._toggle('notes'),'li-icon'),
             button('Quick controls',symbol('switch','fafafa',22),()=>this._toggle('controls'),'li-icon'));
-        add(this.bar,this.tray,this.clockButton,this.status);
+        this.plan=new TaskPlan(this);
+        this.leading=add(box('tp-leading',false,{x_expand:true,x_align:Clutter.ActorAlign.START,y_align:CENTER}),
+            this.tray,this.plan.button);
+        add(this.bar,this.leading,this.clockButton,this.status);
     }
 
     _queueTray() {
@@ -234,11 +239,11 @@ export default class Island extends Extension {
         this.dim.visible = this.dim.opacity > 0;
         // Size the actual surface around its top center. Keep icons and
         // lettering at native scale even when reversing a partial expansion.
-        const dateWidth = this.date.get_preferred_width(-1)[1] + 8*s;
+        const dateWidth = this.view==='tasks' ? 0 : this.date.get_preferred_width(-1)[1] + 8*s;
         this.dateClip.width = Math.round(dateWidth*this.progress);
         this.dateClip.opacity = Math.round(255*this.progress);
         const compact = this.bar.get_preferred_width(-1)[1] - this.dateClip.width;
-        const open = Math.max(468*s,compact+dateWidth+32*s);
+        const open = Math.max((this.view==='tasks'?560:468)*s,compact+dateWidth+32*s);
         const w = Math.min(m.width-12*s,Math.round(compact+(open-compact)*this.progress));
         const reserved = Math.min(compact,m.width);
         this.shelf.set_position(m.x+Math.round((m.width-reserved)/2),m.y);
@@ -255,7 +260,7 @@ export default class Island extends Extension {
                 this._later('hover',95,()=>{
                     if (this.root.hover && !this.view && !this.q.menu.isOpen &&
                         !Main.panel.statusArea.dateMenu.menu.isOpen)
-                        this.show('notes',true);
+                        this.show(this.plan.button.hover?'tasks':'notes',true);
                 });
         } else if (this.peek && !this.closing) {
             this._later('hover',105,()=>{
@@ -348,6 +353,12 @@ export default class Island extends Extension {
         this.closing = false;
         if (!page) this.progress = 0;
         this.peek = peek;
+        if (this.view==='tasks' && page!=='tasks') {
+            this.plan.choice=null;
+            this.plan.draft=null;
+            this.plan.page=this.plan.tab;
+            this.plan.resetOverview();
+        }
         this.view = page;
         this._outsideClicks(!!page);
         this.live = {};
@@ -356,9 +367,10 @@ export default class Island extends Extension {
         this.body.remove_all_transitions();
         this.body.destroy_all_children();
         this.reveal.visible = !!page;
-        this.root.style_class = page?'li-root li-edge li-open':'li-root li-edge';
+        this.root.style_class = 'li-root li-edge'+(page?' li-open':'')+(page==='tasks'?' li-plan':'');
         this.body.opacity = 255;
         this.body.scale_y = 1;
+        if (page === 'tasks') this.plan.render();
         if (page === 'controls') this._controls();
         if (page === 'power') this._power();
         if (page === 'media') this._players();
@@ -714,6 +726,7 @@ export default class Island extends Extension {
     _refresh() {
         const t = this.clock, now = Date.now(), v = this.live;
         const local = GLib.DateTime.new_now_local();
+        if (this.view==='tasks') this.plan.checkDay(local.format('%F'));
         put(this.date,local.format('%a %e').replace(/ +/g,' '));
         put(this.time,local.format('%H:%M'));
         const remaining = t.left(now);
@@ -750,12 +763,13 @@ export default class Island extends Extension {
             put(v.exercise,fmt(sec));
             v.progress.width = Math.round((1-sec/60)*430*this.theme.scale_factor);
         }
-        const sizes = [this.tray,this.status,this.clockButton].map(a=>a.get_preferred_width(-1)[1]).join('/');
+        const sizes = [this.leading,this.status,this.clockButton].map(a=>a.get_preferred_width(-1)[1]).join('/');
         if (sizes!==this.sizes) { this.sizes=sizes; this._layout(); }
     }
 
     disable() {
         this.alive = false;
+        this.plan?.destroy();
         this._outsideClicks(false);
         this._stopMotion();
         this.player = this.media = this.players = null;

@@ -6,8 +6,12 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 export default class IslandLoader extends Extension {
     async enable() {
         const file = this.dir.get_child('island.js');
-        const [, bytes] = file.load_contents(null);
-        const key = GLib.compute_checksum_for_bytes(GLib.ChecksumType.SHA256, new GLib.Bytes(bytes));
+        const hash = new GLib.Checksum(GLib.ChecksumType.SHA256);
+        for (const source of [file, this.dir.get_child('tasks.js')]) {
+            const [, bytes] = source.load_contents(null);
+            hash.update(bytes);
+        }
+        const key = hash.get_string();
         const {default: Island} = await import(file.get_uri() + '?build=' + key);
         this.island = new Island(this.metadata);
         this.island.enable();
